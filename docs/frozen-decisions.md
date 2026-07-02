@@ -66,6 +66,18 @@ explicit owner decision; record it as an ADR in the Second Brain `Decisions/` to
 | **Per-cycle eligibility filters** (starting values, in config): max lot value 30% of capital, max spread 0.50%, min avg daily turnover 50M ₽, min recent trading days 40, complete candles required; live trading status is re-read before every order action. A failing `approved` ticker is marked `skipped` for that cycle (reason: lot_too_expensive / low_liquidity / wide_spread / not_trading / data_missing / data_conflict) — **skip ≠ remove from approved**. | Universe-level risk control without losing the ticker. | `risk-policy-guardian`, universe tests |
 | **State as an explicit machine with audit trail:** signal → proposal → confirm → order → (partial) fill → position → exit, with startup reconciliation and idempotent transitions; external/manual account changes are adopted via reconciliation, not treated as errors. | The expensive bugs live in state transitions, not in MA20/MA50. | `state-machine-discipline` skill, `risk-invariant-auditor` |
 
+## Ratified data-layer decisions
+- **M1 data-layer owner decisions (2026-07-02, ADR-0009):**
+  pre-T-Invest synthetic uid scheme is `moex_iss:{kind}:{SECID}`;
+  config-materialized registry changes journal as `actor='system'` with detail JSON naming the config origin;
+  candle `source_version` allocation is `1 + MAX(source_version)` per `(instrument_uid, interval)` per ingest run;
+  ISS index-leg completeness is `is_complete = ts < complete_before_ts`;
+  registry orphans are surfaced as drift and never deleted/demoted;
+  same-day absence defaults to loud `calendar_stale`;
+  the IMOEX-candle-derived trading calendar is ratified as the M1 interim producer while the dedicated ISS
+  calendar endpoint remains `[verify]`. Frozen risk values are unchanged; this locks the M1 data-layer
+  semantics already covered by `test_registry`, `test_ingest`, and `test_session_policy`.
+
 ## Known drift / owner decisions pending
 - **Pilot risk band enforcement (2026-06-30, ADR-0008):** the config loader now
   hard-caps the frozen pilot band at `RiskSettings` model construction, in BOTH

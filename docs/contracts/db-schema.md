@@ -22,6 +22,8 @@
 - **JSON = TEXT** holding JSON (Postgres → JSONB later).
 - **Provenance:** data tables (`instrument_reference`, `candles`, `dividends`, `fills`) carry `source`,
   `source_version`, `as_of` (epoch-ms). New loads = a **new `source_version`** (no silent overwrite).
+  For candle-series M1 ingest, `source_version` allocation is `1 + MAX(source_version)` per
+  `(instrument_uid, interval)` per ingest run (DECIDED 2026-07-02, ADR-0009).
 - **Postgres-compat (M6):** INTEGER→BIGINT for epoch-ms/units, `INTEGER PRIMARY KEY`→identity, TEXT-JSON→JSONB.
 
 ## 2. Frozen enum vocabularies (must match config + frozen-decisions exactly)
@@ -91,7 +93,7 @@ CREATE TABLE instrument_reference (
 -- Benchmark resolution: config `benchmarks` symbols resolve to instrument_reference rows by TICKER with
 -- instrument_kind='index' (index_source secids = IMOEX, MCFTR); 'cash' and 'equal_weight' are SYNTHETIC
 -- benchmarks with no DB row.
--- Pre-T-Invest uids (M1 interim, PROVISIONAL - owner decision 2.1, docs/ops/pre-live-owner-decisions.md):
+-- Pre-T-Invest uids (M1 interim, DECIDED 2026-07-02, ADR-0009 - owner decision 2.1):
 -- rows seeded before the T-Invest reference refresh use synthetic 'moex_iss:{kind}:{SECID}' uids
 -- (data/registry.py). Index uids are effectively permanent (no T-Invest index-candle leg ever exists);
 -- share uids are placeholders re-stitched by ISIN via identifier_history (data-layer contract section 2).

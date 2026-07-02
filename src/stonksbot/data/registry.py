@@ -9,14 +9,14 @@ with an actor (universe-eligibility §6). Rows are never deleted or demoted as
 a side effect — a share row absent from every config list is surfaced as an
 orphan for owner attention, never touched (frozen managed-registry law).
 
-Identity before the T-Invest adapter exists (PROVISIONAL — owner decision 2.1
-in ``docs/ops/pre-live-owner-decisions.md``): rows created from MOEX-ISS-era
-config use a namespaced synthetic uid ``moex_iss:{kind}:{SECID}``. The prefix
-cannot collide with T-Invest's opaque uids; ``source='moex_iss'`` keeps the
-provenance auditable. Index uids are effectively permanent (T-Invest exposes
-no index candles — data-layer §3.4); share uids are placeholders to be
-re-stitched by ISIN via ``identifier_history`` when the T-Invest reference
-refresh lands (data-layer §2).
+Identity before the T-Invest adapter exists (DECIDED 2026-07-02, ADR-0009,
+owner decision 2.1 in ``docs/ops/pre-live-owner-decisions.md``): rows created
+from MOEX-ISS-era config use a namespaced synthetic uid
+``moex_iss:{kind}:{SECID}``. The prefix cannot collide with T-Invest's opaque
+uids; ``source='moex_iss'`` keeps the provenance auditable. Index uids are
+effectively permanent (T-Invest exposes no index candles — data-layer §3.4);
+share uids are placeholders to be re-stitched by ISIN via
+``identifier_history`` when the T-Invest reference refresh lands (data-layer §2).
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ class RegistryResult:
 
 
 def moex_synthetic_uid(kind: InstrumentKind, secid: str) -> str:
-    """Namespaced synthetic instrument_uid for pre-T-Invest rows (PROVISIONAL, 2.1)."""
+    """Namespaced synthetic instrument_uid for pre-T-Invest rows (ADR-0009, 2.1)."""
     if kind not in ("share", "index"):
         raise ValueError(f"unknown instrument kind: {kind!r}")
     normalized = secid.strip().upper()

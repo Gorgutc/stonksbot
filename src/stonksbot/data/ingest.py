@@ -9,8 +9,8 @@ and latest-as-of reads stay honest (data-layer §3.2).
 No-lookahead guards baked in (backtest-honesty law):
 - ``is_complete`` is REQUIRED per bar and computed as ``ts < complete_before_ts``
   — the current session's possibly-in-progress ISS bar is never marked complete
-  (index-leg completeness rule, PROVISIONAL — owner decision 2.4 in
-  ``docs/ops/pre-live-owner-decisions.md``). ``CandleSnapshot``'s ``True``
+  (index-leg completeness rule, DECIDED 2026-07-02, ADR-0009 — owner decision
+  2.4 in ``docs/ops/pre-live-owner-decisions.md``). ``CandleSnapshot``'s ``True``
   default is never relied on.
 - ``as_of`` is the ingestion wall-clock (epoch-ms UTC), never backdated, so the
   ``as_of <= decision_ts`` read gate cannot fabricate as-of-decision knowledge.
@@ -93,8 +93,9 @@ def next_source_version(
 ) -> int:
     """Per-ingest-run version: 1 + MAX(source_version) over the instrument's series.
 
-    PROVISIONAL allocation scheme (owner decision 2.3); satisfies the contract's
-    "new load = a new source_version, never an in-place UPDATE" (data-layer §3.2).
+    Owner-ratified allocation scheme (ADR-0009, decision 2.3); satisfies the
+    contract's "new load = a new source_version, never an in-place UPDATE"
+    (data-layer §3.2).
     """
     row = connection.execute(
         """
