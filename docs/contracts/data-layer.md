@@ -159,6 +159,8 @@ checks (§3.5, §5.2) apply. A missing index bar that the market-regime filter n
 The single source-of-truth for when an instrument is `data_status='data_conflict'` and a signal is skipped.
 Detection writes rows to `data_conflicts` (kind ∈ `close_divergence | missing_bar | duplicate_bar`, db-schema
 §3.1) and flips `instrument_reference.data_status` ∈ `ok | data_conflict` (db-schema §2).
+M1 detector helpers live in `src/stonksbot/data/quality.py`; they reuse the idempotent
+`record_persistent_data_conflict` path rather than inventing a parallel conflict state.
 
 ### 5.1 Trigger conditions (per instrument, per cycle)
 ```text
@@ -259,6 +261,8 @@ duplicate_bar    : two distinct bars share the same (instrument_uid, interval, t
 - `instrument_reference.avg_turnover_rub` (rounded ₽ INTEGER) and `spread_bps` (INTEGER) are computed at
   ingestion step 9 and feed the per-cycle eligibility filters (`eligibility.min_turnover_rub`,
   `eligibility.max_spread_bps`, [config-and-secrets.md](config-and-secrets.md) §2.4) and the ranking (TZ §6).
+  M1 currently stores these canonical columns through `update_instrument_liquidity_stats`; no schema v5 is
+  required for the existing `avg_turnover_rub` / `spread_bps` names.
 - A failing `approved` ticker is `skipped` for the cycle with a frozen reason code
   (`low_liquidity` / `wide_spread` / `lot_too_expensive` / `not_trading` / `data_missing` / `data_conflict`),
   **skip ≠ remove from approved** [LAW] (db-schema §2, frozen-decisions.md, "Strategy, data & backtest honesty" (per-cycle eligibility row)).

@@ -183,7 +183,7 @@ ruff check . && pytest -q                             # project verify.fast
   proposes an entry, the human confirms in Telegram; protective exits are
   automated). Codex/Claude BUILD, review, and document — **never** decide buy/sell.
 - **Status:** M0 COMPLETE. M0 closed in PR #7 (`main@14dadb4`); current main after
-  PR #19 is `cfaec97`. Owner decision on
+  PR #20 is `49cefbc`. Owner decision on
   2026-06-29 activated only the `research-backtest` profile after `main@ca0c04e` /
   PR #5 completed readiness; PR #6 landed the Python research/backtest package,
   config loader, SQLite DDL, account-guard stub, and ruff/pytest verification;
@@ -201,10 +201,11 @@ ruff check . && pytest -q                             # project verify.fast
   pre-live owner-decision triage); PR #18 added M1 data enablers
   (`src/stonksbot/data/registry.py`, `src/stonksbot/data/ingest.py`,
   `src/stonksbot/session_policy.py`); PR #19 closed registry UID collision
-  fail-closed gaps; this branch / PR #20 ratifies M1 owner decisions 2.1-2.7
+  fail-closed gaps; PR #20 ratified M1 owner decisions 2.1-2.7
   under ADR-0009 (synthetic uids, audit actor, `source_version`, index
   completeness, orphans, same-day absence, interim calendar). M0 is done; M1
-  remains in progress.
+  remains in progress. This branch continues M1 with data-quality detectors
+  and the per-cycle eligibility filter.
   `broker-adapter` and `execution-confirm` remain **dormant** — introduce no broker order placement, Telegram execution,
   live/sandbox trading dependency, full-access/live token handling, or build command for those profiles without an
   explicit activation request (see `component-guardian` + `docs/profiles/`). Active

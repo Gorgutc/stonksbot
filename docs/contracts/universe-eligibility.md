@@ -1,6 +1,7 @@
 # Contract — Universe registry & eligibility filters (TZ §5, §6, §7.3)
 
-> **Status:** M0/M1 contract, **resolved on paper (no code yet)**. This pins the **managed-registry**
+> **Status:** M0/M1 contract, resolved on paper; the M1 per-cycle filter is implemented in
+> `src/stonksbot/eligibility.py`. This pins the **managed-registry**
 > semantics and the **per-cycle eligibility filter** the universe/risk layers implement verbatim.
 > **`docs/frozen-decisions.md` 🔒 wins** on any conflict — values marked **[LAW]** mirror a frozen
 > invariant and may not be changed here (only via owner decision + ADR + same-change rule).
