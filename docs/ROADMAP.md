@@ -15,12 +15,12 @@
   `SCHEMA_VERSION = 4`; PR #14 synced the status surfaces + removed a dead
   `install-hooks.mjs` binding; PR #15 added the MOEX trading-calendar loader,
   PR #16 added Tier-1 hardening; PR #18 added the registry/ingest/session-policy
-  M1 data enablers; PR #19 closed registry UID collision fail-closed gaps, so
-  current main is `cfaec97`.
+  M1 data enablers; PR #19 closed registry UID collision fail-closed gaps; PR #20
+  ratified M1 owner decisions 2.1-2.7 under ADR-0009, so current main is `49cefbc`.
   Verify + harness gates run on PR/main.
 - **Done:** agent harness (`check-kit` currently reports 53 checks / 0 failed), Second Brain folder, frozen invariants, comprehensive TZ
   (`docs/TZ.md` rev.2 — adversarially reviewed, grounded against verified 2026 T-Invest facts).
-  Merged to `main` (latest verified `cfaec97` after PR #19; PR #7 closed M0 with CI,
+  Merged to `main` (latest verified `49cefbc` after PR #20; PR #7 closed M0 with CI,
   PR #6 shipped the M0 skeleton, PR #5 the pre-M0 readiness layer).
 - **Initial M0 code shipped** — `research-backtest` is active; `broker-adapter` and
   `execution-confirm` remain dormant. The shipped M0 scope is config, schema, account-guard stub,
@@ -61,11 +61,14 @@
 - **Registry fail-closed fix landed (2026-07-02, PR #19):** duplicate supplied share
   `instrument_uid` values and duplicate index tickers with conflicting custom uids
   are rejected before writes/journaling; latest local/full verify evidence is 130 tests.
-- **M1 owner decisions 2.1-2.7 ratified in this branch (2026-07-02, ADR-0009 / PR #20):**
+- **M1 owner decisions 2.1-2.7 landed (2026-07-02, ADR-0009 / PR #20):**
   synthetic `moex_iss:{kind}:{SECID}` uids, config-materialized `actor='system'`,
   candle `source_version = 1 + MAX(...)`, ISS index `is_complete = ts < complete_before_ts`,
   drift-only registry orphans, loud `calendar_stale` same-day absence, and the
   IMOEX-derived interim trading calendar are owner-decided; dedicated ISS calendar endpoint remains `[verify]`.
+- **M1 data-quality + eligibility continuation in this branch:** `src/stonksbot/data/quality.py`
+  adds staleness, duplicate-bar, close-divergence, and liquidity-stat helpers; `src/stonksbot/eligibility.py`
+  implements the per-cycle approved-only eligibility filter with frozen skip-code precedence.
 - **Pre-M0 contract layer RESOLVED (2026-06-27 #3):** TZ §4.1/§5.1/§12.1 → `docs/contracts/`
   (config-and-secrets, db-schema, tax-and-dividends); `[verify]` gaps closed by research (index = MOEX ISS,
   SDK = `t-tech-investments` via GitLab, `GetDividends`, auction close, НДФЛ 13/15%); **secret-scan gate added**.
@@ -96,8 +99,8 @@
 
 ### M1 — Data layer  `[~]`  (research-backtest)
 - [~] T-Invest read-only + MOEX ISS fallback/cross-check; `candles` + `instrument_reference` (uid-keyed) **+ index series** (IMOEX/MCFTR — MOEX ISS, ADR-0005). Current slice: MOEX ISS read-only candles with pagination/fail-closed checks, the MOEX trading calendar (PR #15), and PR #18 registry/ingest/session-policy enablers; no broker/execution SDK, full-access/live token, Telegram, or order path.
-- [~] **universe registry + status transitions** (managed-registry invariant); eligibility filters. Landed: config→`whitelist_status` materialization + IMOEX/MCFTR index seeding (`data/registry.py`), ISS index-candle ingest into the versioned store (`data/ingest.py`), pure session-policy daily-cycle gate (`session_policy.py`), and PR #19 registry UID collision guards; the per-cycle eligibility filter itself remains todo.
-- [~] snapshot versioning/read path; **`data_conflict` DETECTION/flagging tested** (PR #11 landed insert-only snapshots, latest-as-of reads, stale/conflict entry skips, dividend `as_of` gating, persistent conflict skip signals; PR #13 made re-detection idempotent — partial UNIQUE on open rows + earliest-`as_of` upsert + one skip signal per bar, `SCHEMA_VERSION` 3 → 4; historical/synthetic divergence fixtures and live skip-entry asserted in M4 remain)
+- [~] **universe registry + status transitions** (managed-registry invariant); eligibility filters. Landed: config→`whitelist_status` materialization + IMOEX/MCFTR index seeding (`data/registry.py`), ISS index-candle ingest into the versioned store (`data/ingest.py`), pure session-policy daily-cycle gate (`session_policy.py`), PR #19 registry UID collision guards, and this branch's per-cycle eligibility filter (`eligibility.py`).
+- [~] snapshot versioning/read path; **`data_conflict` DETECTION/flagging tested** (PR #11 landed insert-only snapshots, latest-as-of reads, stale/conflict entry skips, dividend `as_of` gating, persistent conflict skip signals; PR #13 made re-detection idempotent — partial UNIQUE on open rows + earliest-`as_of` upsert + one skip signal per bar, `SCHEMA_VERSION` 3 → 4; this branch adds `close_divergence`, `duplicate_bar`, and staleness detector helpers; live skip-entry asserted in M4 remains)
 - [ ] split adjustment + ticker-history (TCSG→T) + dividend calendar (T-Invest GetDividends, ADR-0005)
 - **Exit:** reproducible versioned 3y dataset (+ warm-up) incl. index; detection path tested.
 

@@ -12,13 +12,14 @@ and document the system; they never decide buy/sell.
 > globs, single-source version, DRY ISS fixtures, CI hardening, pre-live owner-decision
 > triage), PR #18 (M1 data enablers: universe registry materialization/index seeding,
 > ISS-to-store ingest bridge, and pure session-policy gate), and PR #19 (registry UID
-> collision fail-closed guards). This branch / PR #20 ratifies M1 owner decisions
-> 2.1-2.7 under ADR-0009. Current main is `cfaec97`. The active
+> collision fail-closed guards), and PR #20 (ADR-0009 owner decisions 2.1-2.7).
+> Current main is `49cefbc`. This branch continues M1 with data-quality
+> detectors and the per-cycle eligibility filter. The active
 > `research-backtest` profile has the Python skeleton — config loader, SQLite
 > DDL/bootstrap, and a fail-closed account-guard stub with pytest coverage — plus CI
 > (`.github/workflows/ci.yml`, verify + harness gates on PR/main). Broader M1 data
-> work (eligibility, remaining completeness/divergence detectors, liquidity stats, and
-> dividend/split calendars beyond the landed trading calendar) remains in progress.
+> work (ISIN/splits, dividend calendars, daily orchestration, and the M1 exit gate)
+> remains in progress.
 > Broker/execution profiles remain dormant.
 
 ## Read first
