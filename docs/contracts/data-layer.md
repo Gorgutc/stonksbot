@@ -65,7 +65,7 @@ T-Invest API) — `/iss/statistics/engines/stock/splits[/{sec}]`, `/iss/cci/corp
 - **[verify] (M4, empirical — do NOT assert):** whether a T-Invest `instrument_uid` **changes across a rename**
   is unexposed. The contract therefore treats **ISIN as the stable join key** and confirms `instrument_uid`
   continuity (vs. a fresh uid that must be re-stitched) at integration — never assumed settled here.
-- **Pre-T-Invest provenance (M1 interim, PROVISIONAL — owner decision 2.1 in
+- **Pre-T-Invest provenance (M1 interim, DECIDED 2026-07-02, ADR-0009; owner decision 2.1 in
   `docs/ops/pre-live-owner-decisions.md`):** rows created before the T-Invest reference refresh exists use a
   namespaced synthetic uid **`moex_iss:{kind}:{SECID}`** (`data/registry.py::moex_synthetic_uid`). The prefix
   cannot collide with T-Invest's opaque uids, and `source='moex_iss'` keeps the provenance auditable. Index uids
@@ -105,6 +105,9 @@ Ordered so each step has its prerequisites; later steps depend on earlier ones (
   versioned row**, never an in-place UPDATE. `candles` PK is `(instrument_uid, interval, ts, source_version)`;
   `dividends` PK is `(instrument_uid, last_buy_date, source_version)` — the version is part of the key, so an
   overwrite is structurally impossible.
+- **Candle `source_version` allocation (DECIDED 2026-07-02, ADR-0009; owner decision 2.3):** each ingest run
+  allocates `1 + MAX(source_version)` for the relevant `(instrument_uid, interval)` series before writing rows
+  (`data/ingest.py::next_source_version`). This is a run-level version, not a per-row counter.
 - **Latest-wins read:** consumers (strategy, backtest, reconciliation) read the **highest `source_version`** for
   a given `(instrument_uid, interval, ts)`. Older versions are retained for audit and divergence forensics.
 - `source` is the frozen vocabulary `'tinvest' | 'moex_iss'` (db-schema §2/§3). Index candles are always
@@ -145,7 +148,7 @@ checks (§3.5, §5.2) apply. A missing index bar that the market-regime filter n
   mismatch is a hard error, never a silent set. A signal may be computed **only** on an `is_complete=1` bar.
 - **[verify] (M1, empirical):** does the T-Invest GetCandles D1 `close` include the evening session? Snapshot
   19:00 vs 23:50 on a known day. This does not block M0 while `auction_close` remains the ratified source.
-- **Index-leg completeness (M1 interim, PROVISIONAL — owner decision 2.4 in
+- **Index-leg completeness (M1 interim, DECIDED 2026-07-02, ADR-0009; owner decision 2.4 in
   `docs/ops/pre-live-owner-decisions.md`):** the single-source ISS index leg (§3.4) has no close-source assert
   to run, so `data/ingest.py::ingest_index_candles` marks a bar `is_complete=1` only when
   `ts < complete_before_ts` — the caller's finality cutoff; the current session's possibly-in-progress ISS bar

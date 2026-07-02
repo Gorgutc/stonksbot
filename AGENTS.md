@@ -201,7 +201,10 @@ ruff check . && pytest -q                             # project verify.fast
   pre-live owner-decision triage); PR #18 added M1 data enablers
   (`src/stonksbot/data/registry.py`, `src/stonksbot/data/ingest.py`,
   `src/stonksbot/session_policy.py`); PR #19 closed registry UID collision
-  fail-closed gaps. M0 is done; M1 remains in progress.
+  fail-closed gaps; this branch / PR #20 ratifies M1 owner decisions 2.1-2.7
+  under ADR-0009 (synthetic uids, audit actor, `source_version`, index
+  completeness, orphans, same-day absence, interim calendar). M0 is done; M1
+  remains in progress.
   `broker-adapter` and `execution-confirm` remain **dormant** — introduce no broker order placement, Telegram execution,
   live/sandbox trading dependency, full-access/live token handling, or build command for those profiles without an
   explicit activation request (see `component-guardian` + `docs/profiles/`). Active

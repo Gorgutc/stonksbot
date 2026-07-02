@@ -28,8 +28,8 @@ from contents: a fetch that never reached today reports ``calendar_stale``
 (data problem, loud), never a fake holiday. When coverage claims today but
 today's bar is absent, holiday and ISS publication lag are indistinguishable —
 the ``same_day_absence`` policy pins the interpretation and defaults to the
-fail-closed loud option (PROVISIONAL — owner decision 2.6 in
-``docs/ops/pre-live-owner-decisions.md``).
+fail-closed loud option (DECIDED 2026-07-02, ADR-0009 — owner decision 2.6
+in ``docs/ops/pre-live-owner-decisions.md``).
 """
 
 from __future__ import annotations

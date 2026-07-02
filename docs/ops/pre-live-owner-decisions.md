@@ -23,17 +23,18 @@
 ## 2. Decisions surfaced by the M1 data-layer designs (2026-07-01)
 
 These arise from implementing the universe registry / ISS bridge / session policy.
-Implementations below ship with the RECOMMENDED option **explicitly marked provisional**
-and reversible; owner sign-off converts them to DECIDED (ADR).
+Owner sign-off was recorded on 2026-07-02. These rows are now **DECIDED** under
+ADR-0009; future changes require a new owner decision + ADR and same-change
+contract update.
 
-| # | Decision | Recommendation (provisional) | Why it is owner-zone |
+| # | Decision | Owner-ratified decision (ADR-0009, 2026-07-02) | Rationale / contract binding |
 | --- | --- | --- | --- |
-| 2.1 | **Pre-T-Invest `instrument_uid` scheme** for rows created before the adapter exists | Namespaced synthetic uid `moex_iss:{kind}:{SECID}` (e.g. `moex_iss:index:IMOEX`); permanent for indices (no T-Invest leg exists for index candles), placeholder for shares re-stitched by ISIN via `identifier_history` when the T-Invest reference refresh lands | Touches the frozen identity law's implementation (`data-layer.md` §2); needs an ADR |
+| 2.1 | **Pre-T-Invest `instrument_uid` scheme** for rows created before the adapter exists | Namespaced synthetic uid `moex_iss:{kind}:{SECID}` (e.g. `moex_iss:index:IMOEX`); permanent for indices (no T-Invest leg exists for index candles), placeholder for shares re-stitched by ISIN via `identifier_history` when the T-Invest reference refresh lands | Touches the frozen identity law's implementation (`data-layer.md` §2); ADR-0009 recorded |
 | 2.2 | **Audit actor** for config-materialized registry changes | `system`, with `detail` JSON naming the config file/list (owner authored the config; the process applying it is the system) | `universe-eligibility.md` §6 pins only `owner:<id>` / `system` |
 | 2.3 | **`source_version` allocation** | Per-ingest-run `1 + MAX(source_version)` per `(instrument_uid, interval)` | Contract says only "new load = new version" |
 | 2.4 | **Index-leg completeness rule** (no T-Invest close source for ISS index bars) | `is_complete = ts < complete_before_ts` — the current session's bar is never marked complete | `close_definition` is defined against T-Invest sources; single-source leg needs its own conservative rule |
 | 2.5 | **Registry orphans** (DB share row absent from every config list) | Never delete/demote; surface as drift for owner attention | Managed-registry law: bot may never demote |
-| 2.6 | **Session-policy: same-day absence semantics** — calendar fetched through today, today's IMOEX bar absent at 19:05: quiet holiday-skip vs loud `calendar_stale` alert | Loud `calendar_stale` (fail-closed alert) until the ISS same-day publication timing `[verify]` is resolved; a false skip only delays ingest, never a missed exit. Review note: the loud default fires every ordinary weekend under one shared reason code — consider a distinct `same_day_bar_absent` code so the audit trail can tell "ISS broke" from "it's Saturday" | Distinguishes "holiday" from "data problem"; affects daily-cycle behavior |
+| 2.6 | **Session-policy: same-day absence semantics** — calendar fetched through today, today's IMOEX bar absent at 19:05: quiet holiday-skip vs loud `calendar_stale` alert | Loud `calendar_stale` (fail-closed alert) until the ISS same-day publication timing `[verify]` is resolved; a false skip only delays ingest, never a missed exit. No new scheduler reason code is added in M1; the distinct-code idea is deferred to a future owner decision if needed. | Distinguishes "holiday" from "data problem"; affects daily-cycle behavior |
 | 2.7 | **Interim trading-calendar source in the contract** — ratify the IMOEX-candle-derived calendar as the implemented interim producer (dedicated ISS calendar endpoint stays `[verify]`) | Ratify as interim; revisit if/when the ISS calendar endpoint is verified | `session-policy.md` §5 header requires owner ack for contract edits |
 
 ## 3. Open `[verify]` items feeding the above (empirical, not decisions)
@@ -47,6 +48,17 @@ and reversible; owner sign-off converts them to DECIDED (ADR).
 
 ## 4. How to answer
 
-Reply per item ("2.1: approve" / "2.1: use X instead"). Agents will then update the
-relevant contract + `docs/frozen-decisions.md` (same-change rule) and record an ADR in
-the Second Brain `Decisions/` folder.
+Owner reply recorded on 2026-07-02:
+
+```text
+2.1: approve
+2.2: approve
+2.3: approve
+2.4: approve
+2.5: approve
+2.6: approve
+2.7: approve
+```
+
+The relevant repo contracts, `docs/frozen-decisions.md`, and the Second Brain
+ADR-0009 must stay in sync. Future changes use a new decision row/ADR.

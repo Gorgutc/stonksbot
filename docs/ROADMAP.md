@@ -61,6 +61,11 @@
 - **Registry fail-closed fix landed (2026-07-02, PR #19):** duplicate supplied share
   `instrument_uid` values and duplicate index tickers with conflicting custom uids
   are rejected before writes/journaling; latest local/full verify evidence is 130 tests.
+- **M1 owner decisions 2.1-2.7 ratified in this branch (2026-07-02, ADR-0009 / PR #20):**
+  synthetic `moex_iss:{kind}:{SECID}` uids, config-materialized `actor='system'`,
+  candle `source_version = 1 + MAX(...)`, ISS index `is_complete = ts < complete_before_ts`,
+  drift-only registry orphans, loud `calendar_stale` same-day absence, and the
+  IMOEX-derived interim trading calendar are owner-decided; dedicated ISS calendar endpoint remains `[verify]`.
 - **Pre-M0 contract layer RESOLVED (2026-06-27 #3):** TZ §4.1/§5.1/§12.1 → `docs/contracts/`
   (config-and-secrets, db-schema, tax-and-dividends); `[verify]` gaps closed by research (index = MOEX ISS,
   SDK = `t-tech-investments` via GitLab, `GetDividends`, auction close, НДФЛ 13/15%); **secret-scan gate added**.

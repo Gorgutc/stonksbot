@@ -89,7 +89,8 @@ Materialization semantics (`data/registry.py::materialize_universe_registry`, M1
   version-keyed candles), bumps `source_version`, and appends one `audit_journal` row.
 - **Config-driven changes are owner acts.** The loader writes only what the owner committed in config; this is
   the owner acting through config (§2), not an autonomous bot registry write.
-- **Orphans (PROVISIONAL — owner decision 2.5, `docs/ops/pre-live-owner-decisions.md`):** a DB share row absent
+- **Orphans (DECIDED 2026-07-02, ADR-0009; owner decision 2.5,
+  `docs/ops/pre-live-owner-decisions.md`):** a DB share row absent
   from every config list is **surfaced** to the caller as drift for owner attention — never deleted, never
   demoted (the bot may never demote, §2).
 - Index rows (IMOEX/MCFTR) are seeded separately (`seed_index_reference`): `instrument_kind='index'`,
@@ -230,7 +231,7 @@ confirm**. Strict rules [LAW]:
 - Every registry change is journaled in `audit_journal` ([db-schema.md](db-schema.md) §3.3) with the actor
   (`'owner:<telegram_user_id>'` for confirmations; `'system'` for the `pending` proposal; `'system'` with a
   `detail` JSON naming the config origin for config-materialized status changes — the owner authored the
-  config, the process applying it is the system; PROVISIONAL — owner decision 2.2,
+  config, the process applying it is the system; DECIDED 2026-07-02, ADR-0009 — owner decision 2.2,
   `docs/ops/pre-live-owner-decisions.md`).
 
 ## 7. Worked examples (illustrative — fixtures live with M1/M4 tests)
