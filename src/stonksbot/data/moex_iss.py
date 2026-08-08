@@ -45,6 +45,16 @@ class _IssCursor:
     page_size: int
 
 
+def build_splits_url() -> str:
+    """Return the MOEX ISS splits endpoint URL (no parameters)."""
+    return f"{BASE_URL}/iss/statistics/engines/stock/splits.json"
+
+
+def build_changeover_url() -> str:
+    """Return the MOEX ISS changeover endpoint URL (no parameters)."""
+    return f"{BASE_URL}/iss/cci/shares/securities/changeover.json"
+
+
 def build_candles_url(
     secid: str,
     *,
@@ -288,6 +298,8 @@ __all__ = [
     "MoexIssCandle",
     "Quotation",
     "build_candles_url",
+    "build_changeover_url",
+    "build_splits_url",
     "fetch_daily_candles",
     "loads_iss_json",
     "parse_candles",
