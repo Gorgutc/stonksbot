@@ -23,8 +23,8 @@ Design decisions
 from __future__ import annotations
 
 import sqlite3
-from dataclasses import dataclass
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 from stonksbot.data import quality
 from stonksbot.data.moex_iss import Quotation
