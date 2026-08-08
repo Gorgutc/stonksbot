@@ -110,12 +110,12 @@ def _parse_splits_payload(payload: dict[str, Any]) -> list[SplitRecord]:
     """
     splits_table = payload.get("splits")
     if not isinstance(splits_table, dict):
-        raise ValueError("MOEX ISS splits payload missing 'splits' table")
+        raise TypeError("MOEX ISS splits payload missing 'splits' table")
 
     columns = splits_table.get("columns")
     rows = splits_table.get("data")
     if not isinstance(rows, list):
-        raise ValueError("MOEX ISS splits.data must be a list")
+        raise TypeError("MOEX ISS splits.data must be a list")
     if not rows:
         return []
     if not isinstance(columns, list) or not all(isinstance(c, str) for c in columns):
@@ -197,12 +197,12 @@ def _parse_changeover_payload(payload: dict[str, Any]) -> list[ChangeoverRecord]
     """
     co_table = payload.get("changeover")
     if not isinstance(co_table, dict):
-        raise ValueError("MOEX ISS changeover payload missing 'changeover' table")
+        raise TypeError("MOEX ISS changeover payload missing 'changeover' table")
 
     columns = co_table.get("columns")
     rows = co_table.get("data")
     if not isinstance(rows, list):
-        raise ValueError("MOEX ISS changeover.data must be a list")
+        raise TypeError("MOEX ISS changeover.data must be a list")
     if not rows:
         return []
     if not isinstance(columns, list) or not all(isinstance(c, str) for c in columns):

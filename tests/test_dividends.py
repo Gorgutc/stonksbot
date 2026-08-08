@@ -400,7 +400,7 @@ class TestDividendRecord:
             gross=Quotation(units=5, nano=550000000),
             currency="RUB",
         )
-        with pytest.raises(Exception):  # dataclass frozen
+        with pytest.raises(AttributeError):  # dataclass frozen
             rec.instrument_uid = "uid-OTHER"
 
 

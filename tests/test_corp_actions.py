@@ -116,7 +116,7 @@ class TestLoadsSplits:
 
     def test_missing_table_raises(self) -> None:
         payload = json.dumps({"other": {}})
-        with pytest.raises(ValueError, match="missing 'splits' table"):
+        with pytest.raises(TypeError, match="missing 'splits' table"):
             loads_splits(payload)
 
     def test_missing_columns_raises(self) -> None:
@@ -185,7 +185,7 @@ class TestLoadsChangeovers:
 
     def test_missing_table_raises(self) -> None:
         payload = json.dumps({"other": {}})
-        with pytest.raises(ValueError, match="missing 'changeover' table"):
+        with pytest.raises(TypeError, match="missing 'changeover' table"):
             loads_changeovers(payload)
 
 

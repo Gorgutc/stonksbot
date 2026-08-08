@@ -72,7 +72,7 @@ def _candle(
 class TestLiquidityStats:
     def test_is_frozen(self) -> None:
         stats = liquidity.LiquidityStats(avg_turnover_rub=100, spread_bps=50)
-        with pytest.raises(Exception):  # frozen dataclass raises on mutation
+        with pytest.raises(AttributeError):  # frozen dataclass raises on mutation
             stats.avg_turnover_rub = 200
 
     def test_has_expected_fields(self) -> None:
