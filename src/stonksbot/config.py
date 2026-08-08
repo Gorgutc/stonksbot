@@ -38,7 +38,7 @@ class UniverseSettings(BaseModel):
     pending: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def tickers_have_one_status(self) -> "UniverseSettings":
+    def tickers_have_one_status(self) -> UniverseSettings:
         build_universe_status_map(
             approved=self.approved,
             watch_only=self.watch_only,
@@ -56,7 +56,7 @@ class EligibilitySettings(BaseModel):
     min_trading_days: int = 40
 
 
-def _enforce_frozen_pilot_band(risk: "RiskSettings") -> None:
+def _enforce_frozen_pilot_band(risk: RiskSettings) -> None:
     """Enforce the frozen pilot risk band at model construction (LAW:
     ``docs/frozen-decisions.md`` → "Portfolio limits (pilot)" + "Risk exits").
 
@@ -117,7 +117,7 @@ class RiskSettings(BaseModel):
     allowed_trading_status: str = "NORMAL_TRADING"
 
     @model_validator(mode="after")
-    def enforce_frozen_pilot_band(self) -> "RiskSettings":
+    def enforce_frozen_pilot_band(self) -> RiskSettings:
         _enforce_frozen_pilot_band(self)
         return self
 

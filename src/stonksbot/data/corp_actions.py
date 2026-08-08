@@ -25,7 +25,8 @@ import json
 import sqlite3
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 from stonksbot.data.moex_iss import _parse_epoch_ms
 from stonksbot.data.store import VALID_DATA_SOURCES
