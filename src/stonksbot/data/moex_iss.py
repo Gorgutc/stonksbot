@@ -9,7 +9,6 @@ from typing import Any, Literal
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-
 SOURCE = "moex_iss"
 INTERVAL = "1day"
 BASE_URL = "https://iss.moex.com"
@@ -254,7 +253,7 @@ def _price_to_quotation(value: Any, *, field: str) -> Quotation:
         raise ValueError(f"{field} must be positive")
 
     units = int(decimal_value)
-    nano_decimal = (decimal_value - Decimal(units)) * Decimal("1000000000")
+    nano_decimal = (decimal_value - Decimal(units)) * Decimal(1000000000)
     if nano_decimal != nano_decimal.to_integral_value():
         raise ValueError(f"{field} has sub-nano precision")
     nano = int(nano_decimal)

@@ -189,7 +189,7 @@ def _dividend_amount_to_quotation(value: object, *, field: str) -> Quotation:
         raise ValueError(f"{field} must be positive")
 
     units = int(decimal_value)
-    nano_decimal = (decimal_value - Decimal(units)) * Decimal("1000000000")
+    nano_decimal = (decimal_value - Decimal(units)) * Decimal(1000000000)
     if nano_decimal != nano_decimal.to_integral_value():
         raise ValueError(f"{field} has sub-nano precision")
     nano = int(nano_decimal)

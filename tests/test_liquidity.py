@@ -11,7 +11,6 @@ from stonksbot.data.moex_iss import Quotation
 from stonksbot.data.store import CandleSnapshot
 from stonksbot.db import SCHEMA_VERSION
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

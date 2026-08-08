@@ -20,7 +20,6 @@ from stonksbot.data.moex_iss import Quotation
 from stonksbot.data.store import read_dividends_known_as_of
 from stonksbot.db import SCHEMA_VERSION
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

@@ -8,7 +8,6 @@ from typing import Literal
 from stonksbot.data.calendar import TradingCalendar
 from stonksbot.data.moex_iss import Quotation
 
-
 DataSource = Literal["moex_iss", "tinvest"]
 ConflictKind = Literal["close_divergence", "missing_bar", "duplicate_bar"]
 UniverseStatus = Literal["approved", "managed_only", "watch_only", "blocked", "pending"]
