@@ -9,7 +9,6 @@ from typing import Any, Literal
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-
 SOURCE = "moex_iss"
 INTERVAL = "1day"
 BASE_URL = "https://iss.moex.com"
@@ -43,6 +42,16 @@ class _IssCursor:
     index: int
     total: int
     page_size: int
+
+
+def build_splits_url() -> str:
+    """Return the MOEX ISS splits endpoint URL (no parameters)."""
+    return f"{BASE_URL}/iss/statistics/engines/stock/splits.json"
+
+
+def build_changeover_url() -> str:
+    """Return the MOEX ISS changeover endpoint URL (no parameters)."""
+    return f"{BASE_URL}/iss/cci/shares/securities/changeover.json"
 
 
 def build_candles_url(
@@ -121,20 +130,20 @@ def parse_candles(payload: dict[str, Any], *, secid: str, market: Market) -> lis
     _validate_market(market)
     candles = payload.get("candles")
     if not isinstance(candles, dict):
-        raise ValueError("MOEX ISS payload is missing candles table")
+        raise TypeError("MOEX ISS payload is missing candles table")
 
     columns = candles.get("columns")
     rows = candles.get("data")
     if not isinstance(columns, list) or not all(isinstance(column, str) for column in columns):
         raise ValueError("MOEX ISS candles.columns must be a list of column names")
     if not isinstance(rows, list):
-        raise ValueError("MOEX ISS candles.data must be a list")
+        raise TypeError("MOEX ISS candles.data must be a list")
 
     parsed: list[MoexIssCandle] = []
     seen_ts: set[int] = set()
     for row in rows:
         if not isinstance(row, list):
-            raise ValueError("MOEX ISS candle row must be a list")
+            raise TypeError("MOEX ISS candle row must be a list")
         values = _row_to_mapping(columns, row)
         ts = _parse_epoch_ms(values["begin"])
         if ts in seen_ts:
@@ -175,13 +184,13 @@ def _parse_cursor(payload: dict[str, Any]) -> _IssCursor | None:
     if cursor is None:
         return None
     if not isinstance(cursor, dict):
-        raise ValueError("MOEX ISS candles.cursor must be a table object")
+        raise TypeError("MOEX ISS candles.cursor must be a table object")
     columns = cursor.get("columns")
     rows = cursor.get("data")
     if not isinstance(columns, list) or not all(isinstance(column, str) for column in columns):
         raise ValueError("MOEX ISS candles.cursor.columns must be a list of column names")
     if not isinstance(rows, list):
-        raise ValueError("MOEX ISS candles.cursor.data must be a list")
+        raise TypeError("MOEX ISS candles.cursor.data must be a list")
     if not rows:
         return None
     if len(rows) != 1 or not isinstance(rows[0], list):
@@ -244,7 +253,7 @@ def _price_to_quotation(value: Any, *, field: str) -> Quotation:
         raise ValueError(f"{field} must be positive")
 
     units = int(decimal_value)
-    nano_decimal = (decimal_value - Decimal(units)) * Decimal("1000000000")
+    nano_decimal = (decimal_value - Decimal(units)) * Decimal(1000000000)
     if nano_decimal != nano_decimal.to_integral_value():
         raise ValueError(f"{field} has sub-nano precision")
     nano = int(nano_decimal)
@@ -288,6 +297,8 @@ __all__ = [
     "MoexIssCandle",
     "Quotation",
     "build_candles_url",
+    "build_changeover_url",
+    "build_splits_url",
     "fetch_daily_candles",
     "loads_iss_json",
     "parse_candles",

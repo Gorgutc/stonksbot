@@ -16,7 +16,9 @@
   `install-hooks.mjs` binding; PR #15 added the MOEX trading-calendar loader,
   PR #16 added Tier-1 hardening; PR #18 added the registry/ingest/session-policy
   M1 data enablers; PR #19 closed registry UID collision fail-closed gaps; PR #20
-  ratified M1 owner decisions 2.1-2.7 under ADR-0009, so current main is `49cefbc`.
+  ratified M1 owner decisions 2.1-2.7 under ADR-0009; PR #22 added the corp-actions
+  pipeline driver (`run_corp_actions`), URL builders for splits/changeovers, and
+  integration tests; current main is `88e4132`.
   Verify + harness gates run on PR/main.
 - **Done:** agent harness (`check-kit` currently reports 53 checks / 0 failed), Second Brain folder, frozen invariants, comprehensive TZ
   (`docs/TZ.md` rev.2 — adversarially reviewed, grounded against verified 2026 T-Invest facts).
@@ -101,7 +103,8 @@
 - [~] T-Invest read-only + MOEX ISS fallback/cross-check; `candles` + `instrument_reference` (uid-keyed) **+ index series** (IMOEX/MCFTR — MOEX ISS, ADR-0005). Current slice: MOEX ISS read-only candles with pagination/fail-closed checks, the MOEX trading calendar (PR #15), and PR #18 registry/ingest/session-policy enablers; no broker/execution SDK, full-access/live token, Telegram, or order path.
 - [~] **universe registry + status transitions** (managed-registry invariant); eligibility filters. Landed: config→`whitelist_status` materialization + IMOEX/MCFTR index seeding (`data/registry.py`), ISS index-candle ingest into the versioned store (`data/ingest.py`), pure session-policy daily-cycle gate (`session_policy.py`), PR #19 registry UID collision guards, and this branch's per-cycle eligibility filter (`eligibility.py`).
 - [~] snapshot versioning/read path; **`data_conflict` DETECTION/flagging tested** (PR #11 landed insert-only snapshots, latest-as-of reads, stale/conflict entry skips, dividend `as_of` gating, persistent conflict skip signals; PR #13 made re-detection idempotent — partial UNIQUE on open rows + earliest-`as_of` upsert + one skip signal per bar, `SCHEMA_VERSION` 3 → 4; this branch adds `close_divergence`, `duplicate_bar`, and staleness detector helpers; live skip-entry asserted in M4 remains)
-- [ ] split adjustment + ticker-history (TCSG→T) + dividend calendar (T-Invest GetDividends, ADR-0005)
+- [x] split adjustment + ticker-history (TCSG→T) (corp_actions pipeline driver, integration tests)
+- [~] dividend calendar (T-Invest GetDividends, ADR-0005)
 - **Exit:** reproducible versioned 3y dataset (+ warm-up) incl. index; detection path tested.
 
 ### M2 — Strategy + honest backtest  `[ ]`  (research-backtest)

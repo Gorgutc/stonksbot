@@ -225,8 +225,8 @@ def test_fetch_daily_candles_rejects_short_page_before_cursor_total() -> None:
 def test_parse_candles_rejects_duplicate_begin_values() -> None:
     payload = candles_payload(
         [
-            ["2026-06-27", Decimal("100"), Decimal("101"), Decimal("99"), Decimal("100"), 10],
-            ["2026-06-27", Decimal("101"), Decimal("102"), Decimal("100"), Decimal("101"), 11],
+            ["2026-06-27", Decimal(100), Decimal(101), Decimal(99), Decimal(100), 10],
+            ["2026-06-27", Decimal(101), Decimal(102), Decimal(100), Decimal(101), 11],
         ]
     )
 
